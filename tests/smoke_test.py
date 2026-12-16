@@ -11,6 +11,13 @@ import sys
 import tempfile
 import time
 
+# Windows の既定の出力（cp1252 等）でも、この台本の日本語の結果行を書けるようにする
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOOKS = os.path.join(ROOT, "hooks")
 TOOLS = os.path.join(ROOT, "tools")
