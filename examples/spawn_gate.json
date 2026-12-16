@@ -1,0 +1,28 @@
+{
+  "team_types": [
+    "general-purpose",
+    "Explore",
+    "Plan",
+    "my-worker",
+    "my-reviewer"
+  ],
+  "max_total_per_session": 5,
+  "max_concurrent": 3,
+  "team_signals": [
+    "エージェントチームで",
+    "use subagents",
+    "agent team"
+  ],
+  "skill_types": {
+    "my-release-skill": {
+      "general-purpose": 3
+    },
+    "my-plan-skill": {
+      "my-reviewer": 2
+    }
+  },
+  "readonly_free_types": [
+    "Explore"
+  ],
+  "require_usage": false
+}

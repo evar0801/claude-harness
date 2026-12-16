@@ -1,0 +1,11 @@
+{
+  "patterns": [
+    "\\b(run|launch|start|boot)_(client|server|game|app)\\.(py|ps1|bat|sh)\\b(?![^\\n|;&]*\\s(stop|kill|status)\\b)",
+    "\\bdocker\\s+compose\\s+up\\b",
+    "\\bplaywright\\s+test\\b"
+  ],
+  "exe_names": [
+    "my_game",
+    "my_game_server"
+  ]
+}

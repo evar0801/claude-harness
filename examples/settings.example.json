@@ -1,0 +1,173 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/spawn_gate.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/trial_gate.py\" prompt",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/plan_gate.py\" prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task|Workflow|Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/spawn_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/workflow_lint.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/subagent_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__ccd_session__start_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/brief_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/auto_worktree.py\" gate",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/ps51_gate.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/trial_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Monitor|mcp__ccd_turn__update_plan",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/plan_gate.py\" pre",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/spawn_gate.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/plan_gate.py\" post",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/trial_gate.py\" post",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/completion_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/spawn_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/spawn_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<HARNESS_DIR>/hooks/auto_worktree.py\" start",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

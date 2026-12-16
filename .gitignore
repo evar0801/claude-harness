@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+SANITIZATION_REPORT.md
+*.log
+*.tmp
+.env*

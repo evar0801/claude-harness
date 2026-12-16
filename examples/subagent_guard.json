@@ -1,0 +1,8 @@
+{
+  "protected_paths": [
+    {
+      "pattern": "[\\\\/]data[\\\\/]production([\\\\/]|$)",
+      "label": "本番のデータ"
+    }
+  ]
+}
